@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ensure that requests to the subdomain point to the public folder
+    RewriteCond %{HTTP_HOST} ^localhost$
+    RewriteCond %{REQUEST_URI} !^/loanLift/public/
+    RewriteRule ^(.*)$ /loanLift/public/$1 [L]
+
+    # Laravel standard rewrite rules
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+    
+</IfModule>
